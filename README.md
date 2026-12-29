@@ -122,6 +122,37 @@ server has to be able to import the module: run it in your project's environment
 (`uv add semantido-mcp`, then `uv run semantido-mcp ...`), or with `--app-dir` pointing at your
 project when the models need nothing beyond semantido and SQLAlchemy.
 
+### Run it in Docker
+
+`make docker` builds `semantido-mcp`, the server with no models in it. `make docker-demo` builds the
+markets demo on top. The images listen on all interfaces, so they won't start without a way of
+checking callers. The demo, with the example tokens, on this machine only:
+
+```bash
+make docker-demo
+docker run --rm -p 127.0.0.1:8100:8100 \
+  -v "$PWD/tokens.example.json:/run/tokens.json:ro" \
+  -e SEMANTIDO_MCP_TOKENS_FILE=/run/tokens.json \
+  semantido-mcp-demo
+```
+
+For your own layer, start from the server image, as
+[`examples/markets/Dockerfile`](https://github.com/hikarilabs/semantido-mcp/blob/main/examples/markets/Dockerfile)
+does:
+
+```dockerfile
+FROM semantido-mcp
+USER root
+COPY myapp ./myapp
+# What your models or database need, such as a driver:
+RUN uv pip install --python /app/.venv "psycopg[binary]"
+USER app
+ENV SEMANTIDO_MCP_MODELS=myapp.semantic
+```
+
+Pass `SEMANTIDO_MCP_DATABASE_URL` and your own tokens file when you run it, so no credentials end up
+in the image. The audit log goes to stderr.
+
 ## How an agent answers a data question
 
 1. `search_schema("client exposure")` maps business words to the schema through synonyms,

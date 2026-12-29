@@ -1,4 +1,4 @@
-.PHONY: install demo-db demo run check test lint format build publish docker
+.PHONY: install demo-db demo run check test lint format build publish docker docker-demo
 
 install:
 	uv sync
@@ -38,5 +38,10 @@ build:
 publish: build
 	uvx hatch publish
 
+# The server image, with no models in it.
 docker:
 	docker build -t semantido-mcp .
+
+# The markets demo, built on the server image.
+docker-demo: docker
+	docker build -t semantido-mcp-demo -f examples/markets/Dockerfile .

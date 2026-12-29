@@ -1,3 +1,5 @@
+# The server on its own, with no models: build your layer's image FROM this one, as
+# examples/markets/Dockerfile does.
 FROM python:3.12-slim
 
 COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /bin/uv
@@ -12,12 +14,7 @@ RUN uv sync --frozen --no-install-project
 
 COPY README.md LICENSE ./
 COPY src ./src
-COPY examples ./examples
 RUN uv sync --frozen
-
-# The markets demo, baked in. For your own layer, build an image FROM this one that installs your
-# models package, then set SEMANTIDO_MCP_MODELS and SEMANTIDO_MCP_DATABASE_URL.
-RUN .venv/bin/python -m examples.markets.data data/markets.db
 
 RUN useradd --system --uid 10001 app
 USER app
@@ -29,8 +26,6 @@ ENV PATH="/app/.venv/bin:$PATH" \
     SEMANTIDO_MCP_TRANSPORT=http \
     SEMANTIDO_MCP_HOST=0.0.0.0 \
     SEMANTIDO_MCP_PORT=8100 \
-    SEMANTIDO_MCP_MODELS=examples.markets \
-    SEMANTIDO_MCP_DATABASE_URL=sqlite:///data/markets.db \
     SEMANTIDO_MCP_AUDIT_LOG=-
 EXPOSE 8100
 HEALTHCHECK --interval=30s --timeout=3s \
