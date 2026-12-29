@@ -1,0 +1,19 @@
+{
+  "clients": [
+    {
+      "client_id": "my-agent",
+      "token_sha256": "a41f38fd934a49969604ec81fbc181ffd26fe7d55a4420ae7398899e5c553321",
+      "scopes": [
+        "semantido:read",
+        "semantido:query"
+      ]
+    },
+    {
+      "client_id": "analyst-demo",
+      "token_sha256": "71762647d7298029c7c969f1c5df8392d0f4627f330c4231c50cf8d883a10635",
+      "scopes": [
+        "semantido:read"
+      ]
+    }
+  ]
+}

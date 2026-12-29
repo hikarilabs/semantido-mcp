@@ -1,0 +1,91 @@
+[project]
+name = "semantido-mcp"
+dynamic = ["version"]
+description = "MCP server for semantido semantic layers: context for agents, plus optional guarded read-only SQL"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Dragos Crintea", email = "dragos.crintea@semantido.ai" },
+]
+keywords = ["mcp", "semantic-layer", "semantido", "sqlalchemy", "text-to-sql", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    # The MCP server half of FastMCP (the full `fastmcp` package adds the client).
+    "fastmcp-slim[server]>=4.2,<5",
+    "pydantic-settings>=2.10",
+    # The semantic layer: annotations, exporters, the linter (lint adds sqlglot) and Apache Ossie
+    # YAML (ossie adds PyYAML). Minor releases have changed the API, so stay on one minor.
+    "semantido[lint,ossie]>=0.7,<0.8",
+    "sqlalchemy>=2.1.10",
+    # Parses agents' SQL for the guard; semantido[lint] pins the exact version.
+    "sqlglot>=30",
+    # Timezone data for SEMANTIDO_MCP_BUSINESS_TIMEZONE, so slim images without it still work.
+    "tzdata>=2024.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/hikarilabs/semantido-mcp"
+Issues = "https://github.com/hikarilabs/semantido-mcp/issues"
+semantido-mcp = "https://github.com/hikarilabs/semantido-mcp"
+Documentation = "https://docs.semantido.ai"
+
+[project.scripts]
+semantido-mcp = "semantido_mcp.cli:main"
+semantido-mcp-hook = "semantido_mcp.hooks:main"
+
+[dependency-groups]
+dev = [
+    # FastMCP's client half, for the tests (in memory, over HTTP and over stdio).
+    "fastmcp-slim[client]>=4.2,<5",
+    "pytest>=9",
+    "pytest-asyncio>=1.0",
+    "ruff>=0.17",
+]
+
+[build-system]
+requires = ["hatchling>=1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/semantido_mcp/__version__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semantido_mcp"]
+
+# As in semantido: the examples and tests stay in the repository, out of the sdist and the wheel.
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["semantido_mcp", "examples", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# semantido reads column metadata from plain class attributes (`<column>_sample_values = [...]`).
+"examples/*/model.py" = ["RUF012"]
+"tests/test_loader.py" = ["RUF012"]
