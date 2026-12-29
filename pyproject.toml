@@ -40,7 +40,7 @@ dependencies = [
 Homepage = "https://github.com/hikarilabs/semantido-mcp"
 Issues = "https://github.com/hikarilabs/semantido-mcp/issues"
 semantido-mcp = "https://github.com/hikarilabs/semantido-mcp"
-Documentation = "https://docs.semantido.ai"
+Documentation = "https://docs.semantido.ai/mcp/overview/"
 
 [project.scripts]
 semantido-mcp = "semantido_mcp.cli:main"
