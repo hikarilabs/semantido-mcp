@@ -54,3 +54,8 @@ select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "RUF"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["semantic_agent", "evals", "scripts", "tests"]
+
+[tool.uv]
+# The Agent Server image installs uv.lock against its own pins (/api/constraints.txt), and
+# `langgraph build` fails when they disagree. It pins opentelemetry-api exactly.
+constraint-dependencies = ["opentelemetry-api==1.45.2"]
