@@ -63,7 +63,7 @@ class Settings(BaseSettings):
         dotenv_settings: PydanticBaseSettingsSource,
         file_secret_settings: PydanticBaseSettingsSource,
     ) -> tuple[Any, ...]:
-        """An environment variable replaces its `.env` value. By default pydantic merges dicts, so
+        """An environment variable replaces its `.env` value. By default, pydantic merges dicts, so
         MCP_SERVERS in the environment would add to the servers in `.env`."""
 
         def dotenv_not_in_environment() -> dict[str, Any]:

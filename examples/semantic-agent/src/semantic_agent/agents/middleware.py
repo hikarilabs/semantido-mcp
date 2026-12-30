@@ -1,6 +1,6 @@
 """Custom middleware for create_agent loops.
 
-Prebuilt ones (call limits, retries, fallbacks, PII, human-in-the-loop, summarisation) come from
+Prebuilt ones (call limits, retries, fallbacks, PII, human-in-the-loop, summarization) come from
 `langchain.agents.middleware`; put your own here.
 """
 

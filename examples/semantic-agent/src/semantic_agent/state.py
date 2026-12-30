@@ -9,7 +9,7 @@ from langgraph.graph.message import add_messages
 
 
 class StepResult(TypedDict):
-    """One executed plan step. A plain dict, so every checkpointer can serialise it."""
+    """One executed plan step. A plain dict, so every checkpointer can serialize it."""
 
     step: str
     result: str

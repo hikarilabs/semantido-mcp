@@ -1,5 +1,7 @@
 """The executor: a create_agent tool loop that carries out one plan step at a time."""
 
+from typing import Any
+
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitMiddleware
 from langgraph.graph.state import CompiledStateGraph
@@ -14,7 +16,7 @@ MAX_MODEL_CALLS_PER_STEP = 10
 MAX_TOOL_CALLS_PER_STEP = 12
 
 
-async def build_executor(model: str) -> CompiledStateGraph:
+async def build_executor(model: str) -> CompiledStateGraph[Any, Context, Any, Any]:
     """Build the executor for one step. Cheap to rebuild; MCP tools are cached after first load."""
     guidance = prompts.format_guidance(await get_mcp_instructions())
     return create_agent(

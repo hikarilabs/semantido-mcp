@@ -9,7 +9,7 @@ from langgraph.store.base import BaseStore
 
 
 def user_namespace(user_id: str) -> tuple[str, ...]:
-    return ("users", user_id, "memories")
+    return "users", user_id, "memories"
 
 
 async def recall(store: BaseStore | None, user_id: str, *, limit: int = 10) -> list[str]:

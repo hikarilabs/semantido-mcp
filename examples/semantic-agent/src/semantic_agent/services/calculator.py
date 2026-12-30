@@ -40,16 +40,21 @@ def evaluate(expression: str) -> Number:
 
 
 def _eval(node: ast.expr) -> Number:
-    # type() rather than isinstance(): bool is an int subclass and must be rejected.
-    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
-        return node.value
+    if isinstance(node, ast.Constant):
+        value = node.value
+        # bool is an int subclass and must be rejected.
+        if isinstance(value, int | float) and not isinstance(value, bool):
+            return value
     if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY:
         return _UNARY[type(node.op)](_eval(node.operand))
     if isinstance(node, ast.BinOp) and type(node.op) in _BINARY:
         left, right = _eval(node.left), _eval(node.right)
         if isinstance(node.op, ast.Pow) and abs(right) > MAX_EXPONENT:
             raise ValueError(f"exponents above {MAX_EXPONENT} are not allowed")
-        return _BINARY[type(node.op)](left, right)
+        result = _BINARY[type(node.op)](left, right)
+        if isinstance(result, complex):  # a fractional power of a negative number
+            raise ValueError("the result isn't a real number")
+        return result
     raise ValueError(f"unsupported syntax: {type(node).__name__}")
 
 

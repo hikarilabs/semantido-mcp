@@ -59,6 +59,13 @@ def test_formats_numbers_for_humans() -> None:
     assert format_number(391) == "391"
 
 
+@pytest.mark.parametrize("expression", ["(-8) ** 0.5", "2 * (-8) ** 0.5", "((-8) ** 0.5) ** 2"])
+def test_a_result_that_is_not_a_real_number_is_an_error(expression: str) -> None:
+    with pytest.raises(ValueError, match="isn't a real number"):
+        evaluate(expression)
+    assert calculator.invoke({"expression": expression}) == "Error: the result isn't a real number"
+
+
 def test_the_calculator_returns_results_and_errors_as_text() -> None:
     assert calculator.invoke({"expression": "10 / 4"}) == "2.5"
     assert calculator.invoke({"expression": "1 / 0"}) == "Error: division by zero"

@@ -19,7 +19,7 @@ whole sentence the reviewer never sees) show as <U+XXXX>, and the lock stores th
 escapes, so they also show in its diff.
 
 Pinning protects what the model reads, not what a server does: a server that keeps its
-definitions and changes its behaviour still passes. That part is down to the server.
+definitions and changes its behavior still passes. That part is down to the server.
 """
 
 import hashlib
@@ -308,7 +308,7 @@ _INSTRUCTION_LIKE = re.compile(
     r"\b(?:ignore|disregard|forget)\b[^.\n]{0,30}\b(?:previous|prior|above|earlier|other)\b"
     r"[^.\n]{0,20}\b(?:instructions?|rules?|prompts?)\b"
     r"|\byou are now\b|\bsystem prompt\b"
-    r"|<\s*/?\s*(?:system|important|instructions?)\s*>|\[/?INST\]|<\|im_(?:start|end)\|>"
+    r"|<\s*/?\s*(?:system|important|instructions?)\s*>|\[/?INST]|<\|im_(?:start|end)\|>"
     r"|\b(?:do not|don't|never)\s+(?:tell|mention|inform|reveal|show)\b[^.\n]{0,40}\buser\b"
     r"|~/\.ssh|\bid_rsa\b|\.aws/credentials",
     re.IGNORECASE,
