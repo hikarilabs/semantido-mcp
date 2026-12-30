@@ -1,0 +1,7 @@
+{"inputs": {"question": "What is 17 * 23?"}, "outputs": {"must_include": ["391"]}}
+{"inputs": {"question": "What is 2 to the power of 10, minus 24?"}, "outputs": {"must_include": ["1000"]}}
+{"inputs": {"question": "I buy 3 notebooks at 4.25 each and pay with a 20. How much change do I get?"}, "outputs": {"must_include": ["7.25"]}}
+{"inputs": {"question": "What is the capital of France?"}, "outputs": {"must_include": ["Paris"]}}
+{"inputs": {"question": "How many trades do we have, not counting cancelled ones?"}, "outputs": {"must_include": ["153"]}}
+{"inputs": {"question": "Which counterparty had the largest notional in USD in November 2026?"}, "outputs": {"must_include": ["Banque Lumiere"]}}
+{"inputs": {"question": "What is the total notional of our interest rate swaps, counting each swap once?"}, "outputs": {"must_include": ["468"]}}

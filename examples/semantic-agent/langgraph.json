@@ -1,0 +1,11 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "python_version": "3.12",
+  "graphs": {
+    "agent": "./src/semantic_agent/graph.py:graph"
+  },
+  "source": { "kind": "uv" },
+  "dockerfile_lines": ["ENV UV_NO_DEV=1"],
+  "http": { "disable_mcp": true },
+  "env": ".env"
+}

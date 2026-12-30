@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "servers": {
+    "semantido": {
+      "server": {
+        "name": "semantido",
+        "version": "0.1.0"
+      },
+      "instructions": "Semantic layer over the firm's trading data in a read-only sqlite database. To answer a data question: (1) search_schema with the user's business terms; (2) describe_table for every table you will query, and follow its rules, joins and time dimension; (3) if the question names a period or a comparison ('this month', 'vs last quarter', 'in November'), call resolve_period and use the filters it returns, never your own dates; (4) run_query with one sqlite SELECT that aggregates in SQL. Compute comparisons, shares and percentage changes inside that same query; use arithmetic tools only to combine results that are already final. Default filters and privacy rules are enforced by the server, and queries that would double count across a one-to-many join are refused with the reason: fix and retry.",
+      "tools": {
+        "check_query": {
+          "title": "Check Query",
+          "description": "Check one sqlite SELECT without running it. Returns allowed=true with the SQL run_query would run (default filters added, row cap), the tables it reads and the filters applied; or allowed=false with the reason it's refused (restricted columns, the database clock, double counting across a one-to-many join, unknown tables).",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "sql": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sql"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "idempotentHint": true,
+            "openWorldHint": false,
+            "readOnlyHint": true
+          }
+        },
+        "describe_table": {
+          "title": "Describe Table",
+          "description": "Everything needed to query one table correctly. Call it for each table before querying.\n\nColumns with meanings, rules and example values; joins with cardinality; the time axis;\ndefault filters; columns that can't be queried; and the business concepts involved.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "table": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "table"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "idempotentHint": true,
+            "openWorldHint": false,
+            "readOnlyHint": true
+          }
+        },
+        "list_tables": {
+          "title": "List Tables",
+          "description": "List tables: what a row means, its business concept, time axis and default filters.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          },
+          "annotations": {
+            "idempotentHint": true,
+            "openWorldHint": false,
+            "readOnlyHint": true
+          }
+        },
+        "resolve_period": {
+          "title": "Resolve Period",
+          "description": "Exact dates and SQL filters for a period on a table's time axis, plus what to compare\nit with. Call it whenever a question names a period or a comparison.\n\nperiod: \"this month\", \"last quarter\", \"year to date\", \"last 30 days\", \"2026-11\",\n\"November 2026\", \"2026-Q4\", \"2026-11-01..2026-11-15\", ...\ncompare: \"previous\" (the period before; like for like when this one is incomplete),\n\"same_period_last_year\", or \"none\".\n\nA period that runs past the last day with data stops there and is marked incomplete,\nand is compared with the same days of the previous one, not the whole of it.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "compare": {
+                "default": "previous",
+                "enum": [
+                  "previous",
+                  "same_period_last_year",
+                  "none"
+                ],
+                "type": "string"
+              },
+              "period": {
+                "type": "string"
+              },
+              "table": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "table",
+              "period"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "idempotentHint": true,
+            "openWorldHint": false,
+            "readOnlyHint": true
+          }
+        },
+        "run_query": {
+          "title": "Run Query",
+          "description": "Run one read-only sqlite SELECT and return its rows (at most 200). Default filters are applied for you and listed in applied_filters. Queries that touch restricted columns, read the database clock (use resolve_period for relative dates), or would double count across a one-to-many join are refused with the reason.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "max_rows": {
+                "default": 100,
+                "type": "integer"
+              },
+              "sql": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sql"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "idempotentHint": true,
+            "openWorldHint": false,
+            "readOnlyHint": true
+          }
+        },
+        "search_schema": {
+          "title": "Search Schema",
+          "description": "Find tables, columns and business concepts for business terms such as \"client exposure\".\n\nMatches names, synonyms, example values, concepts and descriptions; best match first.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "limit": {
+                "default": 8,
+                "type": "integer"
+              },
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          },
+          "annotations": {
+            "idempotentHint": true,
+            "openWorldHint": false,
+            "readOnlyHint": true
+          }
+        }
+      }
+    },
+    "warehouse": {
+      "server": {
+        "name": "warehouse",
+        "version": "4.2.10"
+      },
+      "instructions": "Trading data in a read-only SQLite database. Use list_tables and describe_table to see the schema, then run_query with one SQLite SELECT.",
+      "tools": {
+        "describe_table": {
+          "title": "Describe Table",
+          "description": "Show the CREATE TABLE statement for one table.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "table": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "table"
+            ],
+            "type": "object"
+          }
+        },
+        "list_tables": {
+          "title": "List Tables",
+          "description": "List the tables in the database.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        },
+        "run_query": {
+          "title": "Run Query",
+          "description": "Run one SQLite SELECT and return its columns and up to 200 rows.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "sql": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sql"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
