@@ -199,13 +199,16 @@ scores every answer. It's the evidence behind the lightning lesson's opening and
   table definitions and a `run_query` that runs any SELECT unchecked, like most text-to-SQL setups.
   Use it with demo data only.
 - **After:** it gets semantido-mcp over the same database.
+- **One shared database.** Both setups must query the *same* SQLite file, or the comparison proves
+  nothing. The `warehouse` server reads it from `WAREHOUSE_DB` (default `../../data/markets.db`, the
+  file `make demo-db` builds in the semantido-mcp repo root); semantido-mcp serves that same file.
 - **Everything else is equal.** The local tools are in both setups, as are any other servers in
   `MCP_SERVERS`, the models, the prompts and the questions. `mcp.lock.json` approves both
   data servers.
 
 ```bash
 # semantido-mcp:  make demo
-# semantic-agent:       make warehouse      (the same database; DB=... for another file)
+# semantic-agent:       make warehouse      (same DB as the demo; WAREHOUSE_DB=... for another file)
 make before-after                                   # 4 questions, 5 runs per setup
 uv run python -m evals.before_after --question month_on_month --runs 10
 ```

@@ -4,13 +4,21 @@ It gives an agent what most text-to-SQL setups give it: the table definitions (D
 run a SELECT. There are no descriptions, default filters, privacy rules or checks on joins, which
 is the point. Use it with demo data only.
 
-    uv run python -m evals.warehouse_server --database ../../data/markets.db
+It reads the SQLite file from the WAREHOUSE_DB environment variable, or ../../data/markets.db by
+default, or from --database (which overrides both). This must be the same file semantido-mcp
+serves, so the "before" and "after" setups answer identical SQL over identical rows; `make demo-db`
+in the semantido-mcp repository root builds that file.
+
+    make warehouse                               # the Makefile passes WAREHOUSE_DB through
+    WAREHOUSE_DB=/path/to/markets.db uv run python -m evals.warehouse_server
+    uv run python -m evals.warehouse_server --database /path/to/markets.db
 
 It listens on http://127.0.0.1:8200/mcp, without a token. To try the agent without the layer, put
 it in MCP_SERVERS as "warehouse" instead of "semantido"; evals/before_after.py does that for you.
 """
 
 import argparse
+import os
 import sqlite3
 import time
 from contextlib import closing
@@ -22,6 +30,9 @@ from fastmcp.exceptions import ToolError
 
 MAX_ROWS = 200
 TIMEOUT_SECONDS = 5.0
+# The file semantido-mcp serves too, relative to this example's directory: the repo-root data/
+# directory that `make demo-db` writes. Override with WAREHOUSE_DB or --database.
+DEFAULT_DATABASE = "../../data/markets.db"
 INSTRUCTIONS = (
     "Trading data in a read-only SQLite database. Use list_tables and describe_table to see the "
     "schema, then run_query with one SQLite SELECT."
@@ -95,12 +106,16 @@ def build_server(database: Path) -> FastMCP:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Serve a database with no semantic layer.")
     parser.add_argument(
-        "--database", type=Path, required=True, help="the SQLite file semantido-mcp serves too"
+        "--database",
+        type=Path,
+        default=None,
+        help="the SQLite file semantido-mcp serves too; overrides WAREHOUSE_DB and the default",
     )
     parser.add_argument("--port", type=int, default=8200)
     args = parser.parse_args(argv)
+    database = args.database or Path(os.environ.get("WAREHOUSE_DB") or DEFAULT_DATABASE)
     try:
-        server = build_server(args.database)
+        server = build_server(database)
     except FileNotFoundError as exc:
         raise SystemExit(str(exc)) from None
     server.run(transport="http", host="127.0.0.1", port=args.port, path="/mcp", show_banner=False)
