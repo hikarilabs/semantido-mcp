@@ -15,7 +15,7 @@ First release: an MCP server for semantido semantic layers.
 - **SQL guard:** one read-only SELECT; known tables only; privacy levels; default filters;
   no double counting across one-to-many joins; no database clock; a row cap. Names match
   without regard to case.
-- **semantido 0.7:** required. Columns go by their database names, so privacy levels and the
+- **semantido 0.7.1** or a later 0.7 release is required. Columns go by their database names, so privacy levels and the
   start-up check hold for columns whose Python attribute has another name.
 - **Start-up checks:** no serving a layer with lint errors, or a database that has drifted.
 - **Transports:** stdio, and streamable HTTP with `/health`.

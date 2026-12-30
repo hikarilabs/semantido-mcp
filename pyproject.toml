@@ -28,7 +28,7 @@ dependencies = [
     "pydantic-settings>=2.10",
     # The semantic layer: annotations, exporters, the linter (lint adds sqlglot) and Apache Ossie
     # YAML (ossie adds PyYAML). Minor releases have changed the API, so stay on one minor.
-    "semantido[lint,ossie]>=0.7,<0.8",
+    "semantido[lint,ossie]>=0.7.1,<0.8",
     "sqlalchemy>=2.1.10",
     # Parses agents' SQL for the guard; semantido[lint] pins the exact version.
     "sqlglot>=30",

@@ -1263,15 +1263,15 @@ wheels = [
 
 [[package]]
 name = "semantido"
-version = "0.7.0"
+version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "sqlalchemy" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/20/97/4fb256eed4e0d4dd5437f40dedd6a096e0c553841466c57ca7b9c1357fad/semantido-0.7.0.tar.gz", hash = "sha256:54ef6c32f633c4b554529382d4d4315428a16eacd3e7254c7b83b7fbde1ed935", size = 62786, upload-time = "2026-12-23T11:34:42.924Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e7/49/25ea64995b48f5d8701cd9d85dd11a5254bf95866d78585ab5216d13dcef/semantido-0.7.1.tar.gz", hash = "sha256:1b4e4585283ca251fe2043b363e2f716888b7ec9967ced3acc05f25071ef75af", size = 64022, upload-time = "2026-12-30T10:27:09.411Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5f/d2/4932f24adec3af440411c64a556162dee466fa84a8c35d6bd09d03f41434/semantido-0.7.0-py3-none-any.whl", hash = "sha256:135ba007ba853a3feeacd1292a5e14ed6d37f2abe12337981e8c7dcf94cbf28b", size = 70993, upload-time = "2026-12-23T11:34:43.849Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/41/a8aea1356ae512849f45fb2183ce6b8b9ee95e2e69f584feebf33361b050/semantido-0.7.1-py3-none-any.whl", hash = "sha256:e08b8709e506be41bcdd331e7c92716363e764c12fc8c6a8eef69e378d4bbe3e", size = 71494, upload-time = "2026-12-30T10:27:10.552Z" },
 ]
 
 [package.optional-dependencies]
@@ -1306,7 +1306,7 @@ dev = [
 requires-dist = [
     { name = "fastmcp-slim", extras = ["server"], specifier = ">=4.2,<5" },
     { name = "pydantic-settings", specifier = ">=2.10" },
-    { name = "semantido", extras = ["lint", "ossie"], specifier = ">=0.7,<0.8" },
+    { name = "semantido", extras = ["lint", "ossie"], specifier = ">=0.7.1,<0.8" },
     { name = "sqlalchemy", specifier = ">=2.1.10" },
     { name = "sqlglot", specifier = ">=30" },
     { name = "tzdata", specifier = ">=2024.1" },

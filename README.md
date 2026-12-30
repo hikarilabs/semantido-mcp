@@ -24,7 +24,7 @@ The database is optional: without one the server checks SQL and returns it for y
 pip install semantido-mcp      # or: uv add semantido-mcp
 ```
 
-Requires Python 3.11 or later, and `semantido>=0.7,<0.8`.
+Requires Python 3.11 or later, and `semantido>=0.7.1,<0.8`.
 
 ## Serve your own layer
 
