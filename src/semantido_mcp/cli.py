@@ -89,9 +89,9 @@ def check(settings: Settings) -> int:
     """
     from semantido.lint import Severity, lint_layer
 
-    from semantido_mcp.catalog import Catalog
-    from semantido_mcp.database import create_readonly_engine, schema_drift
-    from semantido_mcp.loader import load_layer
+    from semantido_mcp.layer.catalog import Catalog
+    from semantido_mcp.layer.loader import load_layer
+    from semantido_mcp.sql.database import create_readonly_engine, schema_drift
 
     layer = load_layer(settings.require_models(), app_dir=settings.app_dir)
     findings = lint_layer(layer)
@@ -104,7 +104,7 @@ def check(settings: Settings) -> int:
         print(f"  {finding}")
 
     if settings.tokens_file:
-        from semantido_mcp.auth import read_tokens_file
+        from semantido_mcp.access.auth import read_tokens_file
 
         clients = read_tokens_file(settings.tokens_file)  # raises StartupError if it's malformed
         print(f"{settings.tokens_file}: {len(clients)} client(s)")
@@ -128,14 +128,14 @@ def new_token(
     client_id: str, scopes: list[str] | None, expires: str | None, tokens_file: str | None
 ) -> int:
     """Issue a token for one client: print it once, and store only its hash."""
-    from semantido_mcp.auth import (
+    from semantido_mcp.access.auth import (
         Client,
         hash_token,
         parse_expiry,
         read_tokens_file,
         write_tokens_file,
     )
-    from semantido_mcp.auth import new_token as generate
+    from semantido_mcp.access.auth import new_token as generate
 
     try:
         expiry = parse_expiry(expires) if expires else None

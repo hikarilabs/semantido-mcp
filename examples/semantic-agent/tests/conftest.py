@@ -9,7 +9,7 @@ from langchain_core.tools import BaseTool
 
 from semantic_agent import models, tools
 from semantic_agent.context import Context
-from semantic_agent.settings import get_settings
+from semantic_agent.settings import Settings, get_settings
 from semantic_agent.tools import local, mcp, pinning
 from tests.fakes import ScriptedChatModel
 from tests.fixtures.tool_server import build_tool_server, stand_in_snapshot
@@ -40,6 +40,7 @@ def tool_server(
         server = build_tool_server()
         lock = tmp_path / "mcp.lock.json"
         pinning.write_lock(lock, {"tools": stand_in_snapshot()})
+        monkeypatch.setitem(Settings.model_config, "env_file", None)  # a developer's .env
         monkeypatch.setenv("MCP_SERVERS", json.dumps({"tools": {"url": "http://tools.test/mcp"}}))
         monkeypatch.setenv("MCP_TOOL_PINNING", "enforce")
         monkeypatch.setenv("MCP_TOOLS_LOCK", str(lock))

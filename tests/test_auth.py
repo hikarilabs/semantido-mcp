@@ -8,7 +8,7 @@ import pytest
 from fastmcp import Client
 from fastmcp.server.auth.providers.jwt import RSAKeyPair
 
-from semantido_mcp.auth import (
+from semantido_mcp.access.auth import (
     Callers,
     SharedTokenVerifier,
     TokenFileVerifier,
@@ -17,7 +17,7 @@ from semantido_mcp.auth import (
     read_tokens_file,
     write_tokens_file,
 )
-from semantido_mcp.auth import Client as TokenClient
+from semantido_mcp.access.auth import Client as TokenClient
 from semantido_mcp.errors import StartupError
 from semantido_mcp.settings import QUERY_SCOPE, READ_SCOPE, Settings
 from tests.conftest import MODELS, TODAY

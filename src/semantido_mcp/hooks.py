@@ -38,7 +38,7 @@ from collections.abc import Sequence
 from pathlib import PurePath
 from typing import Any
 
-from semantido_mcp.audit import AuditLog, layer_name, os_user, trim
+from semantido_mcp.access.audit import AuditLog, layer_name, os_user, trim
 from semantido_mcp.errors import StartupError
 from semantido_mcp.settings import Settings
 
@@ -121,7 +121,7 @@ def pre_tool_use(
         return None, None  # not a SQL call
     sql = tool_input[key]
 
-    from semantido_mcp.guard import QueryRejected  # loads sqlglot: only for SQL calls
+    from semantido_mcp.sql.guard import QueryRejected  # loads sqlglot: only for SQL calls
 
     arguments = {key: trim(sql)}
     try:
@@ -194,9 +194,9 @@ def guarded_by_server(server: str, settings: Settings) -> bool:
 
 def load_guard(settings: Settings) -> Any:
     """semantido's SQL guard for the configured layer, without the server or a database."""
-    from semantido_mcp.catalog import Catalog
-    from semantido_mcp.guard import SqlGuard
-    from semantido_mcp.loader import load_layer
+    from semantido_mcp.layer.catalog import Catalog
+    from semantido_mcp.layer.loader import load_layer
+    from semantido_mcp.sql.guard import SqlGuard
 
     layer = load_layer(settings.require_models(), app_dir=settings.app_dir)
     url = settings.database_url or ""

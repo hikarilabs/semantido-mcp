@@ -20,8 +20,8 @@ from sqlglot.dialects.dialect import Dialect
 from sqlglot.errors import ParseError
 from sqlglot.optimizer.scope import traverse_scope
 
-from semantido_mcp.catalog import Catalog
 from semantido_mcp.errors import StartupError
+from semantido_mcp.layer.catalog import Catalog
 
 logger = logging.getLogger(__name__)
 

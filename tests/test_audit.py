@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 from fastmcp import Client, FastMCP
 
-from semantido_mcp import __version__, audit
+from semantido_mcp import __version__
+from semantido_mcp.access import audit
 from semantido_mcp.server import build_server
 from semantido_mcp.settings import Settings
 from tests.helpers import audit_records, call, log_text, read

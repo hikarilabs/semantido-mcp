@@ -4,7 +4,7 @@ It gives an agent what most text-to-SQL setups give it: the table definitions (D
 run a SELECT. There are no descriptions, default filters, privacy rules or checks on joins, which
 is the point. Use it with demo data only.
 
-    uv run python -m evals.warehouse_server --database ../semantido-mcp/data/markets.db
+    uv run python -m evals.warehouse_server --database ../../data/markets.db
 
 It listens on http://127.0.0.1:8200/mcp, without a token. To try the agent without the layer, put
 it in MCP_SERVERS as "warehouse" instead of "semantido"; evals/before_after.py does that for you.

@@ -85,14 +85,12 @@ A change here to a tool, setting or rule needs a change there too.
 
 | Path | What lives there |
 |---|---|
-| `server.py` | `build_server()`: tools, resources, prompt, instructions, `/health` |
-| `catalog.py` | Read side of the layer: listing, search, per-table Markdown, whole-layer documents |
-| `guard.py` | The SQL guard (sqlglot) |
-| `periods.py` | Period phrases to exact dates, like-for-like comparisons, SQL filters |
-| `database.py` | Read-only engine, timed fetch, schema-drift check |
-| `loader.py` | `--models` to a `SemanticLayer` |
-| `auth.py` | Who may call: tokens file, JWTs, the shared token; issuing tokens |
-| `audit.py`, `middleware.py` | The audit log, and the server middleware that writes to it |
+| `server.py`, `context.py` | `build_server()`: start-up checks, wiring, `/health`; and what the parts below share |
+| `tools/` | The tools: `schema.py` (list, search, describe), `period.py`, `query.py` (check, run) |
+| `resources.py`, `prompts.py` | The resources; the server instructions and the prompt |
+| `layer/` | `loader.py` (`--models` to a `SemanticLayer`), `catalog.py` (listing, search, Markdown), `periods.py` (period phrases to exact dates) |
+| `sql/` | `guard.py` (the SQL guard), `database.py` (read-only engine, timed fetch, schema drift) |
+| `access/` | `auth.py` (tokens file, JWTs, the shared token), `audit.py` and `middleware.py` (the audit log) |
 | `hooks.py` | `semantido-mcp-hook`: the Claude Code hooks |
 | `cli.py` | `semantido-mcp serve`, `check` and `new-token` |
 | `settings.py`, `errors.py` | `SEMANTIDO_MCP_*` settings, start-up errors |

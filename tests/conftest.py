@@ -8,10 +8,10 @@ from semantido import SemanticLayer
 
 from examples.markets import build_layer
 from examples.markets.data import build
-from semantido_mcp.catalog import Catalog
-from semantido_mcp.guard import SqlGuard
+from semantido_mcp.layer.catalog import Catalog
 from semantido_mcp.server import build_server
 from semantido_mcp.settings import Settings
+from semantido_mcp.sql.guard import SqlGuard
 
 MODELS = "examples.markets"
 REPO = Path(__file__).resolve().parent.parent  # what puts MODELS on a subprocess's import path

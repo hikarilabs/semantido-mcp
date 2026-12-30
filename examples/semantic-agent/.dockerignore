@@ -1,0 +1,22 @@
+# The image build copies this folder and doesn't read .gitignore, so secrets are excluded here.
+# Keep mcp.lock.json, uv.lock, pyproject.toml, README.md and src: the image needs them.
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+
+# Local state and caches
+.git
+.venv
+.langgraph_api
+.idea
+.vscode
+**/.DS_Store
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+dist
+
+# Not used at run time
+evals/results

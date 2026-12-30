@@ -6,8 +6,8 @@ from semantido.generators.semantic_layer import PrivacyLevel
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import DeclarativeBase
 
-from semantido_mcp.catalog import Catalog
-from semantido_mcp.guard import QueryRejected, SqlGuard
+from semantido_mcp.layer.catalog import Catalog
+from semantido_mcp.sql.guard import QueryRejected, SqlGuard
 
 USD_BY_COUNTERPARTY = """
     SELECT c.legal_name, SUM(t.notional * f.usd_per_unit) AS usd

@@ -4,7 +4,7 @@ from datetime import date, datetime
 
 import pytest
 
-from semantido_mcp.periods import Period, PeriodError, as_date, comparison, predicate, resolve
+from semantido_mcp.layer.periods import Period, PeriodError, as_date, comparison, predicate, resolve
 
 TODAY = date(2026, 12, 17)
 DATA = {"today": TODAY, "data_from": date(2026, 11, 2), "data_through": date(2026, 12, 16)}

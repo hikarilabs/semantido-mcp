@@ -29,7 +29,7 @@ from typing import Any
 from fastmcp.server.auth import AccessToken, TokenVerifier
 from fastmcp.server.auth.providers.jwt import JWTVerifier
 
-from semantido_mcp.audit import fingerprint as fingerprint  # tokens are named in logs by it
+from semantido_mcp.access.audit import fingerprint as fingerprint  # tokens are named in logs by it
 from semantido_mcp.errors import StartupError
 from semantido_mcp.settings import Settings
 

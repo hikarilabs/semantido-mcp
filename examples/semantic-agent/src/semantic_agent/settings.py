@@ -6,10 +6,10 @@ Anything that varies per run (which model, which user, step budget) belongs in `
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, SecretStr, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, PydanticBaseSettingsSource, SettingsConfigDict
 
 
 class MCPServer(BaseModel):
@@ -53,6 +53,28 @@ class Settings(BaseSettings):
 
     mcp_tools_lock: Path = Path("mcp.lock.json")
     """The approved definitions. A relative path is read from the working directory, like .env."""
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[Any, ...]:
+        """An environment variable replaces its `.env` value. By default pydantic merges dicts, so
+        MCP_SERVERS in the environment would add to the servers in `.env`."""
+
+        def dotenv_not_in_environment() -> dict[str, Any]:
+            from_environment = env_settings()
+            return {
+                name: value
+                for name, value in dotenv_settings().items()
+                if name not in from_environment
+            }
+
+        return init_settings, env_settings, dotenv_not_in_environment, file_secret_settings
 
 
 @lru_cache

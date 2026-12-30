@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from semantido_mcp.errors import LayerLoadError
-from semantido_mcp.loader import load_layer
+from semantido_mcp.layer.loader import load_layer
 from tests.conftest import MODELS, TABLES
 
 BOOKS = textwrap.dedent(

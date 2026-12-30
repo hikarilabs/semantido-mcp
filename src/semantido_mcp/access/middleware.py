@@ -8,7 +8,7 @@ from fastmcp.exceptions import NotFoundError
 from fastmcp.server.dependencies import get_access_token, get_http_request
 from fastmcp.server.middleware import CallNext, Middleware, MiddlewareContext
 
-from semantido_mcp.audit import AuditLog, current, now, os_user, trim
+from semantido_mcp.access.audit import AuditLog, current, now, os_user, trim
 
 
 class AuditMiddleware(Middleware):

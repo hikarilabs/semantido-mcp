@@ -1,7 +1,7 @@
 .PHONY: install dev chat check-tools approve-tools test test-live lint format eval eval-local \
 	warehouse before-after
 
-DB ?= ../semantido-mcp/data/markets.db
+DB ?= ../../data/markets.db
 
 install:
 	uv sync

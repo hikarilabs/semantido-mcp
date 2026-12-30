@@ -21,7 +21,7 @@ share pins with LangGraph, and the database credentials stay with the server.
 
 ```bash
 # terminal 1: the semantic layer, semantido-mcp, over the demo SQLite database
-cd ../semantido-mcp && uv sync && cp .env.example .env && make demo
+cd ../.. && uv sync && cp .env.example .env && make demo
 
 # terminal 2: the agent
 uv sync                  # Python 3.12 env including dev tools
@@ -43,8 +43,7 @@ get against the whole of November.
 ## The semantic layer: semantido-mcp
 
 Data questions go through [semantido-mcp](https://github.com/hikarilabs/semantido-mcp), the
-canonical MCP server for semantido semantic layers. It replaced the semantic-server project
-this agent started with, and kept its tool names, so the prompts and evals are unchanged.
+MCP server for semantido semantic layers.
 
 - The executor calls its tools: `search_schema`, `describe_table`, `resolve_period` and
   `run_query`, plus `list_tables` and `check_query`. Its usage instructions go into the
@@ -52,7 +51,7 @@ this agent started with, and kept its tool names, so the prompts and evals are u
 - It also publishes the layer as MCP resources (`semantido://layer`,
   `semantido://tables/<table>`, ...) for hosts like Claude Code. This agent doesn't read them:
   a model can only pull context through tools.
-- The quick start serves its markets example (`semantido_mcp.examples.markets`) over the demo
+- The quick start serves its markets example (`examples.markets`) over the demo
   SQLite database, and `mcp.lock.json` already approves what that demo serves. For your own
   data, set semantido-mcp's `SEMANTIDO_MCP_MODELS` to the module that builds your layer and
   `SEMANTIDO_MCP_DATABASE_URL` to your database, then approve its tools again: its

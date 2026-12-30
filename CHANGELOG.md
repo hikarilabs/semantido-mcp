@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 - 2026-12-30
+
+- The code is grouped into `tools/`, `layer/`, `sql/` and `access/`. The commands, settings, tools
+  and resources are unchanged. Python imports of the moved modules change: for example,
+  `semantido_mcp.guard` is now `semantido_mcp.sql.guard`.
+
 ## 0.1.0 - 2026-12-30
 
 First release: an MCP server for semantido semantic layers.

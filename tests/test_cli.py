@@ -14,7 +14,7 @@ from fastmcp import Client
 from fastmcp.client.transports import StdioTransport
 
 from semantido_mcp import __version__, cli
-from semantido_mcp.auth import hash_token, read_tokens_file
+from semantido_mcp.access.auth import hash_token, read_tokens_file
 from semantido_mcp.cli import main
 from semantido_mcp.settings import QUERY_SCOPE, READ_SCOPE, Settings
 from tests.conftest import MODELS, REPO, TODAY

@@ -227,3 +227,7 @@ __marimo__/
 
 # Client tokens (tokens.example.json is the public demo one)
 /tokens.json
+
+# What the semantic-agent example writes: local LangGraph state and saved eval answers
+/examples/semantic-agent/.langgraph_api/
+/examples/semantic-agent/evals/results/

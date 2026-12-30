@@ -10,11 +10,11 @@ from semantido.lint import Finding, Severity, lint_layer
 
 from examples.markets import build_layer
 from semantido_mcp import server as server_module
-from semantido_mcp.catalog import Catalog
-from semantido_mcp.database import create_readonly_engine, schema_drift
 from semantido_mcp.errors import StartupError
+from semantido_mcp.layer.catalog import Catalog
 from semantido_mcp.server import build_server
 from semantido_mcp.settings import Settings
+from semantido_mcp.sql.database import create_readonly_engine, schema_drift
 from tests.conftest import MODELS
 
 
